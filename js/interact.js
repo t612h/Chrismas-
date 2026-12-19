@@ -1,7 +1,8 @@
 // 星钻圣诞树 · 交互控制、照片 360° 旋飞出入、钻石银河雨、音乐律动与精准手势对接
 import { createStarlightScene } from './scene.js';
 import { createGestureController } from './gestures.js';
-import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish } from './config.js';
+import { loadPhotoNotes, savePhotoNote } from './config.js';
+import { saveCloudWish, subscribeCloudWishes } from './cloudWishes.js';
 import { loadAllPhotos } from './photoStore.js';
 import { loadFolderPhotos } from './photoStore.js';
 
@@ -329,8 +330,15 @@ window.addEventListener('keydown', (e) => {
 
 // 4. 放飞许愿星与碎钻烟花
 const wishModal = $('wishModal');
+let cloudWishes = [];
+
+subscribeCloudWishes((list) => {
+  cloudWishes = list.slice(0, 30);
+  if (!wishModal.hidden) renderWishes();
+});
+
 function renderWishes() {
-  const list = loadWishes();
+  const list = cloudWishes;
   $('wishWall').innerHTML = list.length
     ? list.map((w) => `<div class="wish-item">★ ${w.text.replace(/</g, '&lt;')} <span style="opacity:.5">· ${w.at}</span></div>`).join('')
     : '<div class="wish-item" style="opacity:.55">No wishes yet～ Write the first wish upon a star.</div>';
@@ -338,14 +346,24 @@ function renderWishes() {
 $('wishBtn').addEventListener('click', () => { renderWishes(); wishModal.hidden = false; $('wishInput').focus(); });
 $('wishCancelBtn').addEventListener('click', () => { wishModal.hidden = true; });
 wishModal.addEventListener('click', (e) => { if (e.target === wishModal) wishModal.hidden = true; });
-$('wishSendBtn').addEventListener('click', () => {
+$('wishSendBtn').addEventListener('click', async () => {
   const txt = $('wishInput').value.trim();
-  if (!txt) { showToast('先写一句小心愿呀'); return; }
-  saveWish(txt);
-  $('wishInput').value = '';
-  wishModal.hidden = true;
-  app.launchWishStar();
-  showToast('许愿星已放飞，正盘旋飞向树顶 ★');
+
+  if (!txt) {
+    showToast('先写一句小心愿呀');
+    return;
+  }
+
+  try {
+    await saveCloudWish(txt);
+    $('wishInput').value = '';
+    wishModal.hidden = true;
+    app.launchWishStar();
+    showToast('Your wish has been sent to the stars ✨');
+  } catch (error) {
+    console.error(error);
+    showToast('Failed to save your wish. Please try again.');
+  }
 });
 $('fireworkBtn').addEventListener('click', () => {
   app.spawnFirework();
