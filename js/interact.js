@@ -2,7 +2,7 @@
 import { createStarlightScene } from './scene.js';
 import { createGestureController } from './gestures.js';
 import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish } from './config.js';
-import { loadAllPhotos, saveUploadedFiles, clearUploadedPhotos } from './photoStore.js';
+import { loadAllPhotos } from './photoStore.js';
 
 const $ = (id) => document.getElementById(id);
 const container = $('canvas-container');
