@@ -25,27 +25,17 @@ const app = createStarlightScene(container, (idx) => openPolaroid(idx));
 // 启动时自动加载 photos/ 文件夹 + 浏览器本地导入的回忆照片（空相册也能优雅运行）
 async function syncPhotos(silent = true) {
   const list = await loadAllPhotos();
-  app.rebuildPhotos(list);
-  const hasUploads = list.some((p) => p.source === 'upload');
-  $('clearPhotosBtn').hidden = !hasUploads;
-  if (!silent) showToast(`已挂上 ${list.length} 张回忆照片 ✦`);
+async function syncPhotos() {
+  try {
+    const list = await loadAllPhotos();
+    app.rebuildPhotos(list);
+    showToast(`Loaded ${list.length} memory photos ✦`);
+  } catch (error) {
+    console.error('Photo loading failed:', error);
+  }
 }
-syncPhotos(true);
 
-$('photoFileInput').addEventListener('change', async (e) => {
-  const added = await saveUploadedFiles(e.target.files);
-  e.target.value = '';
-  if (!added.length) return;
-  await syncPhotos(true);
-  showToast(`已添加 ${added.length} 张照片并保存在本机浏览器 ✦`);
-});
-
-$('clearPhotosBtn').addEventListener('click', async () => {
-  if (photoOpen) closePolaroid();
-  await clearUploadedPhotos();
-  await syncPhotos(true);
-  showToast('已清空网页导入的照片');
-});
+syncPhotos();
 
 // 1. 鼠标/触控拖拽旋转与滚轮缩放
 let dragging = false, moved = false, lastX = 0, lastY = 0;
