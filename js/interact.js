@@ -3,6 +3,7 @@ import { createStarlightScene } from './scene.js';
 import { createGestureController } from './gestures.js';
 import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish } from './config.js';
 import { loadAllPhotos } from './photoStore.js';
+import { loadFolderPhotos } from './photoStore.js';
 
 import {
   uploadCloudPhoto,
@@ -30,17 +31,26 @@ let photoAnimTimer = null;
 const app = createStarlightScene(container, (idx) => openPolaroid(idx));
 
 // Load photos from the photos folder
+let folderPhotos = [];
+let cloudPhotos = [];
+
 async function syncPhotos() {
   try {
-    const list = await loadAllPhotos();
-    app.rebuildPhotos(list);
-    console.log(`Loaded ${list.length} photos`);
+    folderPhotos = await loadFolderPhotos();
+    app.rebuildPhotos([...folderPhotos, ...cloudPhotos]);
+    console.log('Local photos loaded');
   } catch (error) {
     console.error('Photo loading failed:', error);
   }
 }
 
 syncPhotos();
+
+subscribeCloudPhotos((list) => {
+  cloudPhotos = list;
+  app.rebuildPhotos([...folderPhotos, ...cloudPhotos]);
+  console.log(`Cloud photos loaded: ${list.length}`);
+});
 
 // 1. 鼠标/触控拖拽旋转与滚轮缩放
 let dragging = false, moved = false, lastX = 0, lastY = 0;
