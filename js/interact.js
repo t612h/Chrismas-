@@ -148,11 +148,21 @@ const polaroidBgImg = $('polaroidBgImg');
 const noteInput = $('photoNoteInput');
 
 function refreshNotePreview(id) {
+  const item = app.photos.find(photo => photo.id === id);
+
   const notes = loadPhotoNotes();
-  const txt = (notes[id] || '').trim();
+  const txt = (
+    item?.source === 'cloud'
+      ? item.note
+      : notes[id]
+  || '').trim();
+
   const hintEl = document.querySelector('.polaroid-hint');
+
   if (hintEl) {
-    hintEl.textContent = txt ? `✎ 「${txt.slice(0, 14)}${txt.length > 14 ? '…' : ''}」` : '轻点照片翻面写手记';
+    hintEl.textContent = txt
+      ? `✎ 「${txt.slice(0, 14)}${txt.length > 14 ? '…' : ''}」`
+      : '轻点照片翻面写手记';
   }
 }
 
