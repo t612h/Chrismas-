@@ -498,3 +498,9 @@ html, body {
     bottom: 8px;
   }
 }
+
+@media (max-width: 720px) {
+  .top-header {
+    top: 20px;
+  }
+}
