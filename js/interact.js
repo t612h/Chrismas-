@@ -323,6 +323,32 @@ $('fireworkBtn').addEventListener('click', () => {
   showToast('两侧多色碎钻烟花绽放 ✺');
 });
 
+// Cloud photo upload
+$('uploadPhotoBtn').addEventListener('click', () => {
+  $('cloudPhotoInput').click();
+});
+
+$('cloudPhotoInput').addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []);
+
+  if (!files.length) return;
+
+  try {
+    showToast('Uploading photos...');
+
+    for (const file of files) {
+      await uploadCloudPhoto(file);
+    }
+
+    showToast('Photos uploaded successfully!');
+  } catch (error) {
+    console.error(error);
+    showToast('Photo upload failed. Please try again.');
+  }
+
+  e.target.value = '';
+});
+
 // 5. Christmas List Music
 const audioEl = new Audio('./Christmas%20List.m4a');
 audioEl.loop = true;
