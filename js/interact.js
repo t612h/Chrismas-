@@ -188,7 +188,7 @@ const savedNote = item.source === 'cloud'
 noteInput.value = savedNote;
 
 $('noteSavedTip').textContent = item.source === 'cloud'
-  ? (savedNote ? 'Loaded from the cloud. ✓' : 'uploaded')
+  ? (savedNote ? 'Loaded ✓' : 'no upload message')
   : (savedNote ? '已从本机读取 ✓' : '写完自动保存在本机');
 
 refreshNotePreview(item.id);
