@@ -318,54 +318,31 @@ $('fireworkBtn').addEventListener('click', () => {
   showToast('两侧多色碎钻烟花绽放 ✺');
 });
 
-// 5. 音乐律动（三合一：八音盒 / 联动网易云外放实时收音 / 捕获网页内录音频 / 本地音频）
-lif (!audioEl.paused) {
+// 5. Christmas List Music
+const audioEl = new Audio('./Christmas%20List.m4a');
+audioEl.loop = true;
+
+$('musicBtn').addEventListener('click', async () => {
+  if (!audioEl.paused) {
     audioEl.pause();
-    $('musicBtn').textContent = '♪ 播放 Christmas List';
+    $('musicBtn').textContent = '♪ Play Christmas List';
     $('musicBtn').classList.remove('active');
     return;
   }
 
   try {
     await audioEl.play();
-    $('musicBtn').textContent = '♪ Christmas List：播放中';
+    $('musicBtn').textContent = '♪ Christmas List: Playing';
     $('musicBtn').classList.add('active');
   } catch (error) {
     console.error(error);
-    showToast('音樂播放失敗，請檢查音樂檔案');
+    showToast('Music playback failed. Please check the audio file.');
   }
 });
 
 audioEl.addEventListener('ended', () => {
-  $('musicBtn').textContent = '♪ 播放 Christmas List';
+  $('musicBtn').textContent = '♪ Play Christmas List';
   $('musicBtn').classList.remove('active');
-});
-
-// 網頁開啟時自動嘗試播放
-async function startChristmasMusic() {
-  try {
-    await audioEl.play();
-    $('musicBtn').textContent = '♪ Christmas List：播放中';
-    $('musicBtn').classList.add('active');
-  } catch (error) {
-    console.log('等待使用者點擊後播放音樂');
-  }
-}
-
-startChristmasMusic();
-
-// 第一次點擊網頁時啟動音樂
-document.addEventListener('click', async function startOnClick() {
-  if (audioEl.paused) {
-    try {
-      await audioEl.play();
-      $('musicBtn').textContent = '♪ Christmas List：播放中';
-      $('musicBtn').classList.add('active');
-    } catch (error) {
-      console.error(error);
-    }
-  }
-  document.removeEventListener('click', startOnClick);
 });
 
 // 6. 接入防误触精准手势控制器
