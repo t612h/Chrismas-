@@ -192,6 +192,7 @@ $('noteSavedTip').textContent = item.source === 'cloud'
   : (savedNote ? '已从本机读取 ✓' : '写完自动保存在本机');
 
 refreshNotePreview(item.id);
+}
 
 function setFlyOrigin(idx) {
   const { dx, dy } = app.getPhotoScreenOffset(idx);
