@@ -4,6 +4,13 @@ import { createGestureController } from './gestures.js';
 import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish } from './config.js';
 import { loadAllPhotos } from './photoStore.js';
 
+import {
+  uploadCloudPhoto,
+  subscribeCloudPhotos,
+  updateCloudPhotoNote,
+  deleteCloudPhotoRecord
+} from './cloudPhotos.js';
+
 const $ = (id) => document.getElementById(id);
 const container = $('canvas-container');
 const toastEl = $('toast');
