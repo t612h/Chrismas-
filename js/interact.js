@@ -373,13 +373,12 @@ function playBoxNote() {
 }
 
 $('musicBtn').addEventListener('click', async () => {
-  if (audioMode === 'file') {
-    stopAllAudio();
+  if (audioEl && !audioEl.paused) {
+    audioEl.pause();
+    $('musicBtn').textContent = '♪ 播放我的音樂';
+    $('musicBtn').classList.remove('active');
     return;
   }
-
-  await ensureAudioCtx();
-  stopAllAudio();
 
   if (!audioEl) {
     audioEl = new Audio('./Christmas%20List.m4a');
@@ -391,10 +390,9 @@ $('musicBtn').addEventListener('click', async () => {
     audioMode = 'file';
     $('musicBtn').textContent = '♪ 我的聖誕音樂：開';
     $('musicBtn').classList.add('active');
-    showToast('Christmas List 正在播放 ♪');
   } catch (error) {
-    showToast('音樂播放失敗，請檢查音樂檔案');
     console.error(error);
+    showToast('音樂播放失敗');
   }
 });
 
