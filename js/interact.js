@@ -319,7 +319,7 @@ $('fireworkBtn').addEventListener('click', () => {
 });
 
 // 5. 音乐律动（三合一：八音盒 / 联动网易云外放实时收音 / 捕获网页内录音频 / 本地音频）
-let audioCtx = null, analyser = null, audioEl = null, liveStream = null, liveSource = null;
+let audioCtx = null, analyser = null, audioEl = new Audio('./Christmas%20List.m4a'), liveStream = null, liveSource = null;
 let audioMode = 'off'; // 'off' | 'box' | 'file' | 'mic' | 'tab'
 let boxTimer = null;
 
