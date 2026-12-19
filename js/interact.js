@@ -48,6 +48,7 @@ syncPhotos();
 
 subscribeCloudPhotos((list) => {
   cloudPhotos = list;
+  console.log('雲端照片資料：', list);
   app.rebuildPhotos([...folderPhotos, ...cloudPhotos]);
   console.log(`Cloud photos loaded: ${list.length}`);
 });
