@@ -278,11 +278,25 @@ $('polaroidWindow').addEventListener('click', flipToBack);
 $('closePhotoBtn').addEventListener('click', closePolaroid);
 photoModal.addEventListener('click', (e) => { if (e.target === photoModal) closePolaroid(); });
 
-noteInput.addEventListener('input', () => {
+noteInput.addEventListener('input', async () => {
   if (currentPhotoIdx < 0) return;
+
   const item = app.photos[currentPhotoIdx];
-  savePhotoNote(item.id, noteInput.value);
-  $('noteSavedTip').textContent = '已自动保存 ✓';
+  const note = noteInput.value;
+
+  if (item.source === 'cloud') {
+    try {
+      await updateCloudPhotoNote(item.id, note);
+      $('noteSavedTip').textContent = '已同步到云端 ✓';
+    } catch (error) {
+      console.error(error);
+      $('noteSavedTip').textContent = '同步失败，请重试';
+    }
+  } else {
+    savePhotoNote(item.id, note);
+    $('noteSavedTip').textContent = '已自动保存 ✓';
+  }
+
   refreshNotePreview(item.id);
 });
 
