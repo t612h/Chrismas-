@@ -174,15 +174,23 @@ function fillPolaroidContent(idx) {
     polaroidImg.src = item.fallbackUrl;
     if (polaroidBgImg) polaroidBgImg.src = item.fallbackUrl;
   };
-  polaroidImg.src = item.url;
-  if (polaroidBgImg) polaroidBgImg.src = item.url;
-  $('polaroidTitle').textContent = `✦ ${item.title}`;
-  $('polaroidBackTitle').textContent = `✦ ${item.title} 手记`;
-  const notes = loadPhotoNotes();
-  noteInput.value = notes[item.id] || '';
-  $('noteSavedTip').textContent = notes[item.id] ? '已从本机读取 ✓' : '写完自动保存在本机';
-  refreshNotePreview(item.id);
-}
+ polaroidImg.src = item.url;
+if (polaroidBgImg) polaroidBgImg.src = item.url;
+$('polaroidTitle').textContent = `✦ ${item.title}`;
+$('polaroidBackTitle').textContent = `✦ ${item.title} 手记`;
+
+const notes = loadPhotoNotes();
+const savedNote = item.source === 'cloud'
+  ? (item.note || '')
+  : (notes[item.id] || '');
+
+noteInput.value = savedNote;
+
+$('noteSavedTip').textContent = item.source === 'cloud'
+  ? (savedNote ? '已从云端读取 ✓' : '写完自动保存到云端')
+  : (savedNote ? '已从本机读取 ✓' : '写完自动保存在本机');
+
+refreshNotePreview(item.id);
 
 function setFlyOrigin(idx) {
   const { dx, dy } = app.getPhotoScreenOffset(idx);
