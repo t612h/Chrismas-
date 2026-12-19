@@ -377,3 +377,124 @@ html, body {
   .dock { top: auto; bottom: 72px; right: 12px; left: 12px; width: auto; transform: none; max-height: 40vh; overflow-y: auto; }
   .dock.ui-hidden { transform: translateY(20px); }
 }
+
+/* Responsive layout: tablet and mobile */
+@media (max-width: 720px) {
+  .top-header {
+    top: 8px;
+  }
+
+  .arc-title-svg {
+    width: min(76vw, 420px);
+  }
+
+  .dock-tab {
+    top: 12px;
+    right: 10px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .bottom-bar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 7px;
+    padding: 5px 9px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .orb-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .cam-box {
+    left: 10px;
+    bottom: 62px;
+    width: 112px;
+  }
+
+  .cam-box video {
+    height: 76px;
+  }
+
+  .sub-title {
+    bottom: 4px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .modal-mask {
+    padding: 10px;
+  }
+
+  .polaroid-card {
+    height: min(68dvh, 500px);
+    width: min(88vw, calc(min(68dvh, 500px) * 0.7084));
+  }
+
+  .note-content {
+    padding-top: 12%;
+  }
+
+  .back-head {
+    font-size: 11px;
+  }
+
+  .mini-btn {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+
+  .note-content textarea {
+    font-size: 12px;
+  }
+
+  .nav-btn {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .bottom-bar {
+    gap: 5px;
+    padding: 5px 7px;
+  }
+
+  .orb-btn {
+    width: 29px;
+    height: 29px;
+    font-size: 12px;
+  }
+
+  .cam-box {
+    width: 96px;
+  }
+
+  .cam-box video {
+    height: 64px;
+  }
+
+  .polaroid-card {
+    height: min(64dvh, 440px);
+    width: min(88vw, calc(min(64dvh, 440px) * 0.7084));
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .polaroid-card {
+    height: 70vh;
+    width: calc(70vh * 0.7084);
+  }
+
+  .bottom-bar {
+    bottom: 6px;
+  }
+
+  .cam-box {
+    width: 100px;
+    bottom: 8px;
+  }
+}
