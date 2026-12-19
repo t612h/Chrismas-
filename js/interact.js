@@ -282,6 +282,7 @@ noteInput.addEventListener('input', async () => {
   if (currentPhotoIdx < 0) return;
 
   const item = app.photos[currentPhotoIdx];
+  console.log('照片來源：', item.source, item);
   const note = noteInput.value;
 
   if (item.source === 'cloud') {
