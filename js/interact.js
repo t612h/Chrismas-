@@ -22,14 +22,12 @@ let photoAnimTimer = null;
 
 const app = createStarlightScene(container, (idx) => openPolaroid(idx));
 
-// 启动时自动加载 photos/ 文件夹 + 浏览器本地导入的回忆照片（空相册也能优雅运行）
-async function syncPhotos(silent = true) {
-  const list = await loadAllPhotos();
+// Load photos from the photos folder
 async function syncPhotos() {
   try {
     const list = await loadAllPhotos();
     app.rebuildPhotos(list);
-    showToast(`Loaded ${list.length} memory photos ✦`);
+    console.log(`Loaded ${list.length} photos`);
   } catch (error) {
     console.error('Photo loading failed:', error);
   }
