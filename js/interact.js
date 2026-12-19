@@ -89,7 +89,7 @@ $('themeGroup').addEventListener('click', (e) => {
   document.querySelectorAll('#themeGroup .pill').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
   app.setTheme(btn.dataset.theme);
-  showToast(`已切换星海主题：${btn.textContent}`);
+  showToast(`Theme Activated：${btn.textContent}`);
 });
 $('shapeGroup').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-shape]');
@@ -111,13 +111,13 @@ $('replayDockBtn').addEventListener('click', triggerReplay);
 
 function triggerRain() {
   app.triggerDiamondRain();
-  showToast('天降钻石银河雨 ☄');
+  showToast('天降钻石银河雨 𖤐');
 }
 $('rainBtn').addEventListener('click', triggerRain);
 $('quickRainBtn').addEventListener('click', triggerRain);
 $('santaBtn').addEventListener('click', () => {
   app.triggerSanta();
-  showToast('圣诞老人驾着星光雪橇飞来洒礼物啦 🎅');
+  showToast('圣诞老人驾着星光雪橇飞来洒礼物啦 𐂂');
 });
 
 let photosShown = true;
@@ -188,7 +188,7 @@ const savedNote = item.source === 'cloud'
 noteInput.value = savedNote;
 
 $('noteSavedTip').textContent = item.source === 'cloud'
-  ? (savedNote ? '已从云端读取 ✓' : '写完自动保存到云端')
+  ? (savedNote ? 'Loaded from the cloud. ✓' : 'uploaded')
   : (savedNote ? '已从本机读取 ✓' : '写完自动保存在本机');
 
 refreshNotePreview(item.id);
@@ -203,7 +203,7 @@ function setFlyOrigin(idx) {
 function openPolaroid(idx) {
   if (!app.photos.length) {
     setDockOpen(true);
-    showToast('树上还没有照片，点右侧「＋ 添加回忆照片」马上挂上去 ✦');
+    showToast('点右侧「＋ 添加回忆照片」✦');
     return;
   }
   clearTimeout(photoAnimTimer);
@@ -265,7 +265,7 @@ function closePolaroid() {
 function nextSequentialPhoto() {
   if (!app.photos.length) {
     setDockOpen(true);
-    showToast('树上还没有照片，点右侧「＋ 添加回忆照片」就能挂满圣诞树 ✦');
+    showToast('还没有照片，点右侧「＋ 添加回忆照片」就能挂满圣诞树 ✦');
     return;
   }
   const next = currentPhotoIdx < 0 ? 0 : (currentPhotoIdx + 1) % app.photos.length;
@@ -304,14 +304,14 @@ noteInput.addEventListener('input', async () => {
   if (item.source === 'cloud') {
     try {
       await updateCloudPhotoNote(item.id, note);
-      $('noteSavedTip').textContent = '已同步到云端 ✓';
+      $('noteSavedTip').textContent = 'uploaded ✓';
     } catch (error) {
       console.error(error);
-      $('noteSavedTip').textContent = '同步失败，请重试';
+      $('noteSavedTip').textContent = 'error pls try again';
     }
   } else {
     savePhotoNote(item.id, note);
-    $('noteSavedTip').textContent = '已自动保存 ✓';
+    $('noteSavedTip').textContent = 'uploaded ✓';
   }
 
   refreshNotePreview(item.id);
@@ -333,7 +333,7 @@ function renderWishes() {
   const list = loadWishes();
   $('wishWall').innerHTML = list.length
     ? list.map((w) => `<div class="wish-item">★ ${w.text.replace(/</g, '&lt;')} <span style="opacity:.5">· ${w.at}</span></div>`).join('')
-    : '<div class="wish-item" style="opacity:.55">还没有心愿，写下第一颗许愿星吧</div>';
+    : '<div class="wish-item" style="opacity:.55">No wishes yet～ Write the first wish upon a star.</div>';
 }
 $('wishBtn').addEventListener('click', () => { renderWishes(); wishModal.hidden = false; $('wishInput').focus(); });
 $('wishCancelBtn').addEventListener('click', () => { wishModal.hidden = true; });
@@ -351,7 +351,7 @@ $('fireworkBtn').addEventListener('click', () => {
   app.spawnFirework();
   setTimeout(() => app.spawnFirework(), 260);
   setTimeout(() => app.spawnFirework(), 560);
-  showToast('两侧多色碎钻烟花绽放 ✺');
+  showToast('两侧碎钻烟花绽放 ✺');
 });
 
 // Cloud photo upload
@@ -451,7 +451,7 @@ createGestureController({
       app.spawnFirework();
       setTimeout(() => app.spawnFirework(), 260);
       setTimeout(() => app.spawnFirework(), 540);
-      showToast('左右高空盛大五彩烟花绽放 ✺');
+      showToast('盛大五彩烟花绽放 ✺');
     },
     onDiamondRain: triggerRain,
   },
