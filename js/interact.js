@@ -341,6 +341,33 @@ audioEl.addEventListener('ended', () => {
   $('musicBtn').classList.remove('active');
 });
 
+// 網頁開啟時自動嘗試播放
+async function startChristmasMusic() {
+  try {
+    await audioEl.play();
+    $('musicBtn').textContent = '♪ Christmas List：播放中';
+    $('musicBtn').classList.add('active');
+  } catch (error) {
+    console.log('等待使用者點擊後播放音樂');
+  }
+}
+
+startChristmasMusic();
+
+// 第一次點擊網頁時啟動音樂
+document.addEventListener('click', async function startOnClick() {
+  if (audioEl.paused) {
+    try {
+      await audioEl.play();
+      $('musicBtn').textContent = '♪ Christmas List：播放中';
+      $('musicBtn').classList.add('active');
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  document.removeEventListener('click', startOnClick);
+});
+
 // 6. 接入防误触精准手势控制器
 createGestureController({
   video: $('webcam'),
