@@ -384,6 +384,31 @@ $('cloudPhotoInput').addEventListener('change', async (e) => {
   e.target.value = '';
 });
 
+// Delete cloud photo
+$('deletePhotoBtn').addEventListener('click', async () => {
+  if (currentPhotoIdx < 0) return;
+
+  const item = app.photos[currentPhotoIdx];
+
+  if (!item || item.source !== 'cloud') {
+    showToast('Only uploaded cloud photos can be deleted.');
+    return;
+  }
+
+  if (!confirm('Are you sure you want to delete this photo?')) {
+    return;
+  }
+
+  try {
+    await deleteCloudPhotoRecord(item.id);
+    closePolaroid();
+    showToast('Photo deleted successfully!');
+  } catch (error) {
+    console.error(error);
+    showToast('Failed to delete photo.');
+  }
+});
+
 // 5. Christmas List Music
 const audioEl = new Audio('./Christmas%20List.m4a');
 audioEl.loop = true;
